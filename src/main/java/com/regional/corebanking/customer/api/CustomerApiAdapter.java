@@ -49,6 +49,7 @@ public class CustomerApiAdapter implements CustomersApi {
             String customerReference,
             String xFinancialInstitutionCode
     ) {
+        System.out.println("CustomerApiAdapter.getCustomer: " + customerReference + " " + xFinancialInstitutionCode + " " + xCorrelationID);
         return ResponseEntity.ok(mapper.toIdentity(
                 useCase.getCustomer(xFinancialInstitutionCode, customerReference)
         ));
