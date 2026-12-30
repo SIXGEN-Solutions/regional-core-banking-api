@@ -96,6 +96,8 @@ public final class JdbcCustomerBankingAdapter implements CustomerBankingPort {
                 String phone = firstPhone(connection, reference);
                 String email = firstEmail(connection, reference);
 
+                System.out.println("CustomerIdentity: " + reference + " " + niu + " " + legalName + " " + phone + " " + email);
+
                 List<CustomerIdentity.KycField> fields = List.of(
                         field("niu", niu),
                         field("legalName", legalName),
@@ -149,7 +151,6 @@ public final class JdbcCustomerBankingAdapter implements CustomerBankingPort {
                 while (rs.next()) {
                     accounts.add(mapAccount(rs));
                 }
-                System.out.println("Found " + accounts.size() + " accounts for customer " + customerReference);
                 return List.copyOf(accounts);
             }
         } catch (SQLException exception) {
